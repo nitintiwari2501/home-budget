@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f6f5c">
+<title>Home Budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon-192.png" alt=""> Home Budget</div>
+  <button id="installBtn" class="btn small" hidden>Install app</button>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-view="month" class="active">This month</button>
+  <button data-view="spends">Spends</button>
+  <button data-view="budget">Budget</button>
+  <button data-view="yearly">Yearly bills</button>
+  <button data-view="savings">Savings plan</button>
+  <button data-view="backup">Backup</button>
+</nav>
+<main id="app"></main>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
