@@ -112,6 +112,11 @@ function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   const app = document.getElementById('app');
   app.replaceChildren(({ month: viewMonth, spends: viewSpends, budget: viewBudget, yearly: viewYearly, savings: viewSavings, backup: viewBackup })[view]());
+  // Label each cell with its column name, so tables can stack into cards on a phone.
+  app.querySelectorAll('table').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent);
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, k) => heads[k] && td.setAttribute('data-label', heads[k])));
+  });
 }
 
 function monthBar() {

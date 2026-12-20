@@ -75,3 +75,24 @@ td input, td select { padding: 6px 8px; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 20; }
 .empty { text-align: center; padding: 26px; color: var(--muted); }
 td:last-child { white-space: nowrap; }
+
+/* Phone layout: stack table rows into cards, keep tabs reachable at the bottom */
+@media (max-width: 640px) {
+  main { padding: 12px 10px 90px; }
+  .top { padding: 10px 14px; }
+  .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--line); border-bottom: 0; padding: 0 4px env(safe-area-inset-bottom); }
+  .tabs button { flex: 1; padding: 14px 4px; font-size: 13px; border-bottom: 0; border-top: 3px solid transparent; }
+  .tabs button.active { border-top-color: var(--brand); }
+  .card { padding: 12px; }
+  .kpi .v { font-size: 19px; }
+  .row > * { flex: 1 1 45%; }
+  input, select { font-size: 16px; } /* stops phones zooming in on tap */
+  table thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0; text-align: left !important; }
+  td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  td input { max-width: none !important; text-align: left !important; }
+  td:last-child { grid-column: 1 / -1; text-align: right !important; }
+  .line { padding: 9px 2px; }
+}
